@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Milk Calculator - Mohammadi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- =========================
+             THEKEDAAR CALCULATOR
+        ========================== -->
+
+        <div id="thekedaarCalculator" class="calculator-section">
+
+            <h2>Milk Calculator</h2>
+
+
+            <!-- Quantity + Fat -->
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label for="thekedaarMilk">
+                        Quantity:
+                    </label>
+
+                    <input type="number" id="thekedaarMilk" class="ctnt_box" placeholder="Milk Quantity (L)" step="0.01"
+                        onkeydown="moveCursor(event, 'thekedaarFat')">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="thekedaarFat">
+                        Fat:
+                    </label>
+
+                    <input type="number" id="thekedaarFat" class="ctnt_box" placeholder="Fat (%)" step="0.01"
+                        onkeydown="moveCursor(event, 'thekedaarClr')">
+
+                </div>
+
+            </div>
+
+
+            <!-- CLR + Rate -->
+
+            <div class="row">
+
+                <div class="input-group">
+
+                    <label for="thekedaarClr">
+                        CLR:
+                    </label>
+
+                    <input type="number" id="thekedaarClr" class="ctnt_box" placeholder="CLR" step="0.01"
+                        onkeydown="moveCursor(event, 'thekedaarRate')">
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label for="thekedaarRate">
+                        Rate:
+                    </label>
+
+                    <input type="number" id="thekedaarRate" class="ctnt_box" placeholder="Rate" step="0.01"
+                        onkeydown="moveCursor(event, 'thekedaarMethod')">
+
+                </div>
+
+            </div>
+
+
+            <!-- Method -->
+
+            <div class="row">
+
+                <div class="input-group full-width">
+
+                    <label for="thekedaarMethod">
+                        SNF Method:
+                    </label>
+
+                    <select id="thekedaarMethod" onkeydown="moveCursor(event, 'thekedaarCalculate')">
+
+                        <option value="60/40">
+                            60/40
+                        </option>
+
+                        <option value="52/48">
+                            52/48
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="btn">
+
+                <button onclick="calcThekedaar()" id="thekedaarCalculate">
+
+                    Calculate
+
+                </button>
+
+
+                <button onclick="refreshThekedaar()" id="thekedaarRefreshBtn"
+                    onkeydown="handleThekedaarRefreshKey(event)">
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+
+            <!-- Results -->
+
+            <div class="result" id="thekedaarResult" style="display: none;">
+
+
+                <!-- Calculated SNF -->
+
+                <div class="result-row">
+
+                    <strong>
+                        Calculated SNF:
+                    </strong>
+
+                    <strong id="thekedaarCalculatedSnf">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <!-- Ghee Kg -->
+
+                <div class="result-row">
+
+                    <span>
+                        Ghee (Kg):
+                    </span>
+
+                    <span id="thekedaarGheeKg">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- Powder Kg -->
+
+                <div class="result-row">
+
+                    <span>
+                        Powder (Kg):
+                    </span>
+
+                    <span id="thekedaarPowderKg">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- SNF Rate -->
+
+                <div class="result-row">
+
+                    <span>
+                        SNF per Kg Rate:
+                    </span>
+
+                    <span id="thekedaarSnfPerKgRate">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- Fat Rate -->
+
+                <div class="result-row">
+
+                    <span>
+                        Fat per Kg Rate:
+                    </span>
+
+                    <span id="thekedaarFatPerKgRate">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- Powder Value -->
+
+                <div class="result-row">
+
+                    <span>
+                        Value of Powder:
+                    </span>
+
+                    <span id="thekedaarPowderValue">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- Fat Value -->
+
+                <div class="result-row">
+
+                    <span>
+                        Value of Ghee:
+                    </span>
+
+                    <span id="thekedaarFatValue">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- Total Value -->
+
+                <div class="result-row">
+
+                    <strong>
+                        Total Value:
+                    </strong>
+
+                    <strong id="thekedaarTotalValue">
+                        --
+                    </strong>
+
+                </div>
+
+
+                <!-- Average Rate -->
+
+                <div class="result-row">
+
+                    <strong>
+                        Average Rate:
+                    </strong>
+
+                    <strong id="thekedaarAvgRate">
+                        --
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="copyright">
+            © 2026 Madhur Singh Nain. All Rights Reserved.
+        </footer>
+    </div>
+
+
+    <script src="script.js" defer></script>
+
+</body>
+
+</html>
